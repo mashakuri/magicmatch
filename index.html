@@ -80,7 +80,7 @@ button{font-family:inherit;cursor:pointer}
 .text code{font-family:Menlo,monospace;font-size:12px;background:#f6f6f6;border:1px solid #e2e2e2;border-radius:3px;padding:1px 3px;color:#c01343}
 .mention{background:#e8f5fa;color:var(--blue);border-radius:3px;padding:0 2px;font-weight:700}
 .mention.me{background:var(--mention);color:#7b5a00}
-.blocks{display:flex;flex-direction:column;gap:8px;margin-top:4px;max-width:620px}
+.blocks{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-width:620px}
 .ctx{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn{height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(29,28,29,.3);background:#fff;font-weight:700;font-size:14px;color:var(--text)}
@@ -207,6 +207,10 @@ textarea{width:100%;border:0;resize:none;font:inherit;padding:10px 12px;outline:
 .node.ghost .av{background:#f2f2f2!important;color:#8a898a;border:2px dashed #ccc}
 .edge{flex:1;min-width:76px;height:2px;background:repeating-linear-gradient(90deg,#611f69 0 6px,transparent 6px 11px);position:relative;margin-bottom:38px}
 .edge span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap;font-weight:700}
+.lab-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:none;z-index:5;overflow:hidden}
+.lab-sug.show{display:block}
+.lab-sug button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;font-size:14.5px;color:#1d1c1d}
+.lab-sug button:hover,.lab-sug button.on{background:#1264a3;color:#fff}
 </style>
 </head>
 <body>
@@ -297,7 +301,7 @@ const CALS = {google:'Google Calendar', outlook:'Outlook', none:'No calendar'};
 const DATES = ['Mon, Nov 24','Mon, Dec 8','Mon, Dec 22','Mon, Jan 5','Mon, Jan 19','Mon, Feb 2','Mon, Feb 16','Mon, Mar 2'];
 
 /* ---------------- state ---------------- */
-const KEY = 'magicmatch-proto-v3';
+const KEY = 'magicmatch-proto-v4';
 let S, timers = [];
 function fresh(){
   return {
@@ -377,7 +381,7 @@ function seed(){
   post('evan',{from:'evan',text:'did you see magicmatch is live in #general?? 👀'});
   post('phoebe',{from:'phoebe',text:'can you send me the figma link when you get a sec'});
   S.clock = 9*60;
-  post('bot',{from:'bot',text:'Hi @Masha, I\'m *MagicMatch*.\n\nEvery 2 weeks, I\'ll introduce you to one person in the Design Lab you haven\'t met yet, based on your interests. Each intro includes what they research and a few things you could talk about!\nSet up your profile to get started.',
+  post('bot',{from:'bot',text:'Hi @Masha, I\'m *MagicMatch*.\nEvery 2 weeks, I\'ll introduce you to one person in the Design Lab you haven\'t met yet, based on your interests. Each intro includes what they research and a few things you could talk about!\nSet up your profile to get started.',
     blocks:[{type:'actions',items:[{label:'Get started',style:'primary',act:'onboard'},{label:'How it works',act:'how'}]}]});
   S.unread = {bot:1, evan:1, phoebe:1};
   save();
@@ -555,7 +559,7 @@ function openPrefs(first){
   const p = S.profile || {type:'Undergraduate researcher', meet:['anyone'], lab:'', path:'', detail:'', about:'', links:'', freq:'2w', calendar:'google'};
   const body = `
    <div class="field"><label class="lbl" for="type">What type of researcher are you?</label>${sel('type',TYPES.map(t=>[t,t]),p.type)}</div>
-   <div class="field"><label class="lbl" for="lab">Your lab or area</label><input type="text" id="lab" name="lab" list="labs" value="${esc(p.lab)}" placeholder="Start typing, e.g. Protolab" autocomplete="off"><datalist id="labs">${LABS.map(l=>`<option value="${esc(l)}"></option>`).join('')}</datalist><div class="err" data-err="lab">Add your lab or area.</div></div>
+   <div class="field"><label class="lbl" for="lab">Your lab or area</label><div style="position:relative"><input type="text" id="lab" name="lab" value="${esc(p.lab)}" placeholder="Type your lab, e.g. Protolab" autocomplete="off"><div class="lab-sug" id="labSug"></div></div><div class="err" data-err="lab">Add your lab or area.</div></div>
    <div class="field"><label class="lbl">Who do you want to meet?</label><p class="help">Pick as many as you like.</p><div class="pill-opts">${[['anyone','Anyone in the lab'],...TYPES.map(t=>[t,TYPE_SHORT[t][0].toUpperCase()+TYPE_SHORT[t].slice(1)])].map(([v,l])=>`<label><input type="checkbox" name="meet" value="${esc(v)}" ${(p.meet||[]).includes(v)?'checked':''}>${esc(l)}</label>`).join('')}</div></div>
    <div class="field"><label class="lbl" for="path">What are you interested in?</label>${sel('path',[['','Choose one…'],...Object.entries(PATHS)],p.path)}<div class="err" data-err="path">Pick what you're looking for.</div></div>
    <div class="field"><label class="lbl" for="detail">Tell us more about what you're interested in</label><textarea id="detail" name="detail" placeholder="e.g. Health tech, interview methods, accessibility">${esc(p.detail)}</textarea><div class="err" data-err="detail">Add a few words so I can match you well.</div></div>
@@ -825,6 +829,8 @@ document.addEventListener('submit',e=>{
 });
 $('#scrim').addEventListener('mousedown',e=>{ if(e.target.id==='scrim') closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#scrim').classList.contains('show')) closeModal(); });
+document.addEventListener('input',e=>{ if(e.target.id==='lab'){ const q=e.target.value.trim().toLowerCase(), box=$('#labSug'); const m=q?LABS.filter(l=>l.toLowerCase().includes(q)).slice(0,5):[]; box.innerHTML=m.map(l=>`<button type="button" data-lab="${esc(l)}">${esc(l)}</button>`).join(''); box.classList.toggle('show', !!m.length && !(m.length===1&&m[0].toLowerCase()===q)); } });
+document.addEventListener('mousedown',e=>{ const b=e.target.closest('[data-lab]'); if(b){ e.preventDefault(); $('#lab').value=b.dataset.lab; $('#labSug').classList.remove('show'); err('lab',false); } else if(!e.target.closest('#lab')){ const box=$('#labSug'); if(box) box.classList.remove('show'); } });
 document.addEventListener('input',e=>{ const n=e.target.name; if(n==='path'||n==='detail'||n==='lab') err(n,false); });
 document.addEventListener('change',e=>{ const t=e.target; if(t.name!=='meet'||!t.checked) return; const all=[...document.querySelectorAll('input[name=meet]')]; if(t.value==='anyone') all.forEach(x=>{ if(x!==t) x.checked=false; }); else all.forEach(x=>{ if(x.value==='anyone') x.checked=false; }); });
 document.addEventListener('change',e=>{ const n=e.target.name; if(n==='path') err(n,false); });
