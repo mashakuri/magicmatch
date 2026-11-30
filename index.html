@@ -211,7 +211,9 @@ textarea{width:100%;border:0;resize:none;font:inherit;padding:10px 12px;outline:
 .lab-sug.show{display:block}
 .lab-sug button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;font-size:14.5px;color:#1d1c1d}
 .lab-sug button:hover,.lab-sug button.on{background:#1264a3;color:#fff}
-.mcard{border-left:4px solid #611f69;padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:10px}
+.mcard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.mtalk{background:#f5eff8;border-radius:8px;padding:10px 14px}
+.mtalk .mk{color:#611f69}
 .mhead{display:flex;gap:12px;align-items:center}
 .mhead .av{width:44px;height:44px;font-size:16px}
 .mname{font-weight:900;font-size:16px}
@@ -311,7 +313,7 @@ const CALS = {google:'Google Calendar', outlook:'Outlook', none:'No calendar'};
 const DATES = ['Mon, Nov 24','Mon, Dec 8','Mon, Dec 22','Mon, Jan 5','Mon, Jan 19','Mon, Feb 2','Mon, Feb 16','Mon, Mar 2'];
 
 /* ---------------- state ---------------- */
-const KEY = 'magicmatch-proto-v5';
+const KEY = 'magicmatch-proto-v6';
 let S, timers = [];
 function fresh(){
   return {
@@ -435,9 +437,9 @@ function sendMatch(early){
   S.seen.push(p.id);
   S.connections.unshift({pid:p.id, round:S.round, date:DATES[Math.min(S.round,DATES.length-1)], slot:null, rating:null});
   save();
-  say('bot','bot',{text:`Meet your new match!`,
+  say('bot','bot',{text:`✨ Meet your new match!`,
     blocks:[{type:'match',pid:p.id},
-      {type:'actions',items:[{label:'Say hi',style:'primary',act:'hi',pid:p.id},{label:'Find a time',act:'time',pid:p.id},{label:'Not this time',act:'skip',pid:p.id}]}]},1400);
+      {type:'actions',items:[{label:'Say hi 👋',style:'primary',act:'hi',pid:p.id},{label:'📅 Find a time',act:'time',pid:p.id},{label:'Not this time',act:'skip',pid:p.id}]}]},1400);
 }
 function convFor(pid){
   const id='m_'+pid;
@@ -658,14 +660,14 @@ function renderSide(){
 }
 
 function talkList(p, shuffle){
-  return `<div class="mtalk"><div class="mk">Things to talk about</div><ul>${promptsFor(p).map(x=>`<li><b>${esc(x.k)}:</b> ${esc(x.q)}</li>`).join('')}</ul>${shuffle?`<button class="link-btn" data-newq="${p.id}">Show different prompts</button>`:''}</div>`;
+  return `<div class="mtalk"><div class="mk">💬 Things to talk about</div><ul>${promptsFor(p).map(x=>`<li><b>${esc(x.k)}:</b> ${esc(x.q)}</li>`).join('')}</ul>${shuffle?`<button class="link-btn" data-newq="${p.id}">Show different prompts</button>`:''}</div>`;
 }
 function profileCard(p){
   return `<div class="mcard">
     <div class="mhead">${avatar(p)}<div><div class="mname">${esc(p.name)}</div><div class="msub">${esc(p.type)} · ${esc(p.lab)}</div></div></div>
-    <div class="mrow"><span class="mk">Researches</span>${esc(p.research)}</div>
-    <div class="mrow"><span class="mk">About</span>${esc(p.about)}</div>
-    ${p.links.length?`<div class="mrow"><span class="mk">Links</span>${p.links.map(l=>`<button class="link-btn mlink" data-link="${esc(l.t)}">${esc(l.t.replace(/^\S+\s/,''))}</button>`).join(' · ')}</div>`:''}
+    <div class="mrow"><span class="mk">🔬 Researches</span>${esc(p.research)}</div>
+    <div class="mrow"><span class="mk">👤 About</span>${esc(p.about)}</div>
+    ${p.links.length?`<div class="mrow"><span class="mk">🔗 Links</span>${p.links.map(l=>`<button class="link-btn mlink" data-link="${esc(l.t)}">${esc(l.t.replace(/^\S+\s/,''))}</button>`).join(' · ')}</div>`:''}
     ${talkList(p,true)}
   </div>`;
 }
