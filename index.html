@@ -211,6 +211,16 @@ textarea{width:100%;border:0;resize:none;font:inherit;padding:10px 12px;outline:
 .lab-sug.show{display:block}
 .lab-sug button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;font-size:14.5px;color:#1d1c1d}
 .lab-sug button:hover,.lab-sug button.on{background:#1264a3;color:#fff}
+.mcard{border-left:4px solid #611f69;padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:10px}
+.mhead{display:flex;gap:12px;align-items:center}
+.mhead .av{width:44px;height:44px;font-size:16px}
+.mname{font-weight:900;font-size:16px}
+.msub{font-size:13.5px;color:var(--muted)}
+.mrow{font-size:14.5px;line-height:1.45}
+.mk{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:1px}
+.mlink{font-size:14.5px;margin:0}
+.mtalk ul{margin:2px 0 0;padding-left:20px;font-size:14.5px;line-height:1.5}
+.mtalk ul li{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -301,7 +311,7 @@ const CALS = {google:'Google Calendar', outlook:'Outlook', none:'No calendar'};
 const DATES = ['Mon, Nov 24','Mon, Dec 8','Mon, Dec 22','Mon, Jan 5','Mon, Jan 19','Mon, Feb 2','Mon, Feb 16','Mon, Mar 2'];
 
 /* ---------------- state ---------------- */
-const KEY = 'magicmatch-proto-v4';
+const KEY = 'magicmatch-proto-v5';
 let S, timers = [];
 function fresh(){
   return {
@@ -411,7 +421,7 @@ function promptsFor(p){
   const first = pr.path==='friend' ? 'friend' : 'mentorship';
   return [
     {k: first==='friend'?'Getting to know each other':'Mentorship', q: PROMPTS[first][i%3]},
-    {k:'Research interest', q: `“${p.research}”: ` + PROMPTS.research[i%3]}
+    {k:'Research', q: PROMPTS.research[i%3]}
   ];
 }
 function sendMatch(early){
@@ -425,10 +435,9 @@ function sendMatch(early){
   S.seen.push(p.id);
   S.connections.unshift({pid:p.id, round:S.round, date:DATES[Math.min(S.round,DATES.length-1)], slot:null, rating:null});
   save();
-  say('bot','bot',{text:`✨ Your match for the next 2 weeks`,
+  say('bot','bot',{text:`Meet your new match!`,
     blocks:[{type:'match',pid:p.id},
-      {type:'ctx',text:`1-on-1 · ${p.short} got the same intro about you · Skipping is anonymous`},
-      {type:'actions',items:[{label:'Say hi 👋',style:'primary',act:'hi',pid:p.id},{label:'📅 Find a time',act:'time',pid:p.id},{label:'Not this time',act:'skip',pid:p.id}]}]},1400);
+      {type:'actions',items:[{label:'Say hi',style:'primary',act:'hi',pid:p.id},{label:'Find a time',act:'time',pid:p.id},{label:'Not this time',act:'skip',pid:p.id}]}]},1400);
 }
 function convFor(pid){
   const id='m_'+pid;
@@ -440,7 +449,7 @@ function openIntro(pid, then){
   if(!c.introduced){
     c.introduced=true;
     post(id,{from:'bot',text:`Hi @Masha and @${p.short}! 👋 I matched you two for a 1-on-1.`,
-      blocks:[{type:'whybox',pid},{type:'promptbox',pid},{type:'ctx',text:'Just reply here, no email needed. I\'ll check in once after you meet.'}]});
+      blocks:[{type:'promptbox',pid}]});
   }
   go(id); if(then) then(id);
 }
@@ -648,14 +657,16 @@ function renderSide(){
     <div class="sec"><div class="sec-title">▾ Apps</div>${item('bot')}</div>`;
 }
 
+function talkList(p, shuffle){
+  return `<div class="mtalk"><div class="mk">Things to talk about</div><ul>${promptsFor(p).map(x=>`<li><b>${esc(x.k)}:</b> ${esc(x.q)}</li>`).join('')}</ul>${shuffle?`<button class="link-btn" data-newq="${p.id}">Show different prompts</button>`:''}</div>`;
+}
 function profileCard(p){
-  return `<div class="card">
-    <div class="prof">${avatar(p)}<div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.type)} · <b>${esc(p.lab)}</b></div><div class="bio">🔬 <b>Researches:</b> ${esc(p.research)}</div></div></div>
-    <div class="about"><i>In ${esc(p.short)}'s words</i>${esc(p.about)}</div>
-    ${p.links.length?`<div class="links">${p.links.map(l=>`<button class="linkchip" data-link="${esc(l.t)}">${esc(l.t)}</button>`).join('')}</div>`:''}
-    <div class="why"><b>✨ Why you matched</b><ul>${whyList(p).map(w=>`<li>${md(w)}</li>`).join('')}</ul></div>
-    <div class="prompts"><b style="font-size:14px">💬 Here's what you could talk about</b>${promptsFor(p).map(x=>`<div class="prompt"><div class="k">${esc(x.k)}</div>${esc(x.q)}</div>`).join('')}<button class="link-btn" style="align-self:flex-start" data-newq="${p.id}">🔀 Different prompts</button></div>
-    <div class="tip">💡 <b>Slack or email?</b> Slack is perfect. ${esc(p.short)} signed up to get Slack messages, so just say hi in the chat I open for you two.</div>
+  return `<div class="mcard">
+    <div class="mhead">${avatar(p)}<div><div class="mname">${esc(p.name)}</div><div class="msub">${esc(p.type)} · ${esc(p.lab)}</div></div></div>
+    <div class="mrow"><span class="mk">Researches</span>${esc(p.research)}</div>
+    <div class="mrow"><span class="mk">About</span>${esc(p.about)}</div>
+    ${p.links.length?`<div class="mrow"><span class="mk">Links</span>${p.links.map(l=>`<button class="link-btn mlink" data-link="${esc(l.t)}">${esc(l.t.replace(/^\S+\s/,''))}</button>`).join(' · ')}</div>`:''}
+    ${talkList(p,true)}
   </div>`;
 }
 function renderBlock(b, m){
@@ -665,7 +676,7 @@ function renderBlock(b, m){
     case 'actions': return `<div class="actions">${b.items.map((it,i)=>`<button class="btn ${it.style||''}" data-msg="${m.id}" data-i="${i}">${esc(it.label)}</button>`).join('')}</div>`;
     case 'match': return profileCard(person(b.pid));
     case 'whybox': { const p=person(b.pid); return `<div class="why"><b>✨ Why I matched you</b><ul>${whyList(p).map(w=>`<li>${md(w)}</li>`).join('')}</ul></div>`; }
-    case 'promptbox': { const p=person(b.pid); return `<div class="prompts"><b style="font-size:14px">💬 What you could talk about</b>${promptsFor(p).map(x=>`<div class="prompt"><div class="k">${esc(x.k)}</div>${esc(x.q)}</div>`).join('')}</div>`; }
+    case 'promptbox': return talkList(person(b.pid), false);
     case 'invite': { const [d,t]=b.slot.split(' · '); const [dow,md2]=d.split(', '); return `<div class="card sched"><div class="cal"><span>${esc(dow.toUpperCase())}</span><span>${esc(md2.split(' ')[1])}</span></div><div style="flex:1"><b>1-on-1</b><div class="ctx">${esc(b.slot)} · ${esc(b.place)}</div>${b.added?`<div class="ctx" style="color:#0b6b4f;font-weight:700">✓ On your ${esc(CALS[S.profile.calendar]||'calendar')}</div>`:`<button class="link-btn" data-addcal="${m.id}">+ Add to my calendar</button>`}</div><span class="status ${b.status}">${b.status==='ok'?'✓ Accepted':'Pending'}</span></div>`; }
   }
   return '';
