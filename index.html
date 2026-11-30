@@ -218,16 +218,17 @@ textarea{width:100%;border:0;resize:none;font:inherit;padding:10px 12px;outline:
     </div>
     <div class="search-wrap">
       <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
-      <input class="search" id="search" placeholder="Search Design Lab" aria-label="Jump to a conversation">
+      <input class="search" id="search" placeholder="Find a conversation…" aria-label="Jump to a conversation">
     </div>
     <span class="proto-chip">PROTOTYPE</span>
   </div>
   <div class="body">
     <nav class="rail">
-      <div class="ws" title="Design Lab workspace">DL</div>
+      <div class="ws" title="DLab Magic workspace">DL</div>
       <button class="rail-item on"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l7-6 7 6v8H3z"/></svg></span>Home</button>
       <button class="rail-item" data-go="bot"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h14v10H8l-5 3z"/></svg></span>DMs</button>
       <button class="rail-item"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 14V9a5 5 0 0110 0v5l2 2H3zM8 18h4"/></svg></span>Activity</button>
+      <button class="rail-item"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="10" height="13" rx="2"/><path d="M7 17h8a2 2 0 002-2V7"/></svg></span>Files</button>
       <button class="rail-item"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="16" cy="10" r="1.8"/></svg></span>More</button>
       <div class="me"><div class="av" style="background:#e8912d">MK</div><span class="dot"></span></div>
     </nav>
@@ -296,7 +297,7 @@ const CALS = {google:'Google Calendar', outlook:'Outlook', none:'No calendar'};
 const DATES = ['Mon, Nov 24','Mon, Dec 8','Mon, Dec 22','Mon, Jan 5','Mon, Jan 19','Mon, Feb 2','Mon, Feb 16','Mon, Mar 2'];
 
 /* ---------------- state ---------------- */
-const KEY = 'magicmatch-proto-v1';
+const KEY = 'magicmatch-proto-v2';
 let S, timers = [];
 function fresh(){
   return {
@@ -304,9 +305,7 @@ function fresh(){
     profile:null, paused:false, seen:[], round:0, connections:[], promptIdx:{},
     convs:{
       general:{type:'channel',name:'general',members:212,msgs:[]},
-      events:{type:'channel',name:'design-lab-events',members:148,msgs:[]},
-      meep:{type:'channel',name:'team-meep',private:true,members:3,msgs:[]},
-      phds:{type:'channel',name:'phds-here',members:23,msgs:[]},
+      aip:{type:'channel',name:'dlab-aip-2026',private:true,members:18,msgs:[]},
       bot:{type:'app',name:BOT,msgs:[]},
       evan:{type:'dm',name:'Evan',person:{name:'Evan',short:'Evan',init:'E',color:'#2bac76'},msgs:[]},
       phoebe:{type:'dm',name:'Phoebe',person:{name:'Phoebe',short:'Phoebe',init:'P',color:'#e01e5a'},msgs:[]}
@@ -369,18 +368,17 @@ function closeBlocks(msgId, label){
 /* ---------------- seed ---------------- */
 function seed(){
   S.clock = 8*60+12;
-  post('general',{from:'dev',text:'Welcome to everyone joining the Design Lab this quarter! 🎉 Say hi in here, and check #design-lab-events for this week\'s talk.',reacts:{'👋':{n:31},'🎉':{n:12}}});
+  post('general',{from:'dev',text:'Welcome to everyone joining the Design Lab this quarter! 🎉 Say hi in here!',reacts:{'👋':{n:31},'🎉':{n:12}}});
   tick(6);
   post('general',{from:'bot',text:'Hi @channel 👋 I\'m *MagicMatch* ✨ Every 2 weeks I introduce you to one person in the Design Lab you haven\'t met: a researcher, a mentor, or just a new friend. I make the intro and tell you what to talk about, so you never have to cold-message anyone. DM me or type `/magicmatch` to join.',reacts:{'✨':{n:22},'🙌':{n:9}}});
-  post('events',{from:'dev',text:'📣 *Design Lab Talk this Thursday, 4:00 PM*: "Designing with, not for: community co-design in practice." Snacks in the kitchen at 3:45!',reacts:{'🍪':{n:14},'👀':{n:7}}});
-  post('meep',{from:'evan',text:'pitch run-through tomorrow before session?'});
-  post('meep',{from:'phoebe',text:'yes!! I\'ll bring the updated storyboard'});
-  post('phds',{from:'priya',text:'anyone else doing quals this spring? looking for a study buddy 📚'});
+  post('general',{from:'dev',text:'📣 *Design Lab Talk this Thursday, 4:00 PM*: "Designing with, not for: community co-design in practice." Snacks in the kitchen at 3:45!',reacts:{'🍪':{n:14},'👀':{n:7}}});
+  post('aip',{from:'evan',text:'pitch run-through tomorrow before session?'});
+  post('aip',{from:'phoebe',text:'yes!! I\'ll bring the updated storyboard'});
   post('evan',{from:'evan',text:'did you see magicmatch is live in #general?? 👀'});
   post('phoebe',{from:'phoebe',text:'can you send me the figma link when you get a sec'});
   S.clock = 9*60;
-  post('bot',{from:'bot',text:'Hi @Masha! 👋 I\'m *MagicMatch* ✨\n\nReaching out to a researcher you don\'t know feels uncomfortable, and first conversations can be awkward. So I do the awkward part for you:\n\n• Every *2 weeks* I introduce you to *one person* in the lab\n• I tell you *what they research* and *what to talk about*\n• You just reply here on Slack. No cold emails.',
-    blocks:[{type:'actions',items:[{label:'Get started',style:'primary',act:'onboard'},{label:'How does it work?',act:'how'}]},{type:'ctx',text:'⏱ Takes about 2 minutes · Pause or leave anytime'}]});
+  post('bot',{from:'bot',text:'Hi @Masha, I\'m *MagicMatch*.\n\nEvery 2 weeks, I\'ll introduce you to one person in the Design Lab you haven\'t met yet, based on your interests. Each intro includes what they research and a few things you could talk about.\n\nSet up your profile to get started.',
+    blocks:[{type:'actions',items:[{label:'Get started',style:'primary',act:'onboard'},{label:'How it works',act:'how'}]},{type:'ctx',text:'Takes about 2 minutes. You can pause or leave anytime.'}]});
   S.unread = {bot:1, evan:1, phoebe:1};
   save();
 }
@@ -627,7 +625,7 @@ function openSkip(pid, msgId){
 function go(id){ S.active=id; S.tab='messages'; delete S.unread[id]; save(); render(); setTimeout(()=>{const t=$('#ta'); if(t) t.focus();},0); }
 
 function renderSide(){
-  const ch = ['general','events','meep','phds'];
+  const ch = ['aip','general'];
   const item = id => {
     const c=S.convs[id], on=S.active===id, u=S.unread[id];
     let icon, label=esc(c.name);
@@ -638,7 +636,8 @@ function renderSide(){
     return `<button class="item ${on?'on':''} ${u&&!on?'unread':''}" data-go="${id}">${icon}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${label}</span>${u&&!on&&c.type!=='channel'?`<span class="badge">${u}</span>`:''}</button>`;
   };
   $('#side').innerHTML = `
-    <div class="side-head"><h1>Design Lab <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 8l5 5 5-5"/></svg></h1><button class="icon-btn" aria-label="New message"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16l1-4 8-8 3 3-8 8zM12 5l3 3"/></svg></button></div>
+    <div class="side-head"><h1>DLab Magic <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 8l5 5 5-5"/></svg></h1><button class="icon-btn" aria-label="New message"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16l1-4 8-8 3 3-8 8zM12 5l3 3"/></svg></button></div>
+    <div class="sec">${[['Threads','<path d="M4 5h12v8H9l-4 3V5z"/>'],['Huddles','<path d="M4 12V9a6 6 0 0112 0v3M4 12h3v4H4zM13 12h3v4h-3z"/>'],['Drafts &amp; sent','<path d="M3 10l14-6-5 14-2-6z"/>']].map(([t,d])=>`<button class="item"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">${d}</svg>${t}</button>`).join('')}</div>
     <div class="sec"><button class="item" data-act-home="1"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="11" r="4"/><circle cx="13" cy="11" r="4"/></svg>My matches</button></div>
     <div class="sec"><div class="sec-title">▾ Channels</div>${ch.map(item).join('')}</div>
     <div class="sec"><div class="sec-title">▾ Direct messages</div>${S.dmOrder.map(item).join('')}</div>
