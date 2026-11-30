@@ -223,6 +223,15 @@ textarea{width:100%;border:0;resize:none;font:inherit;padding:10px 12px;outline:
 .mlink{font-size:14.5px;margin:0}
 .mtalk ul{margin:2px 0 0;padding-left:20px;font-size:14.5px;line-height:1.5}
 .mtalk ul li{margin-bottom:2px}
+.hcard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.hnext{display:flex;align-items:center;gap:16px}
+.hnext .big{font-size:22px;font-weight:900}
+.htoggle{display:flex;align-items:center;gap:8px}
+.hrow{display:flex;align-items:center;gap:12px;padding:6px 0}
+.hrow + .hrow{border-top:1px solid var(--line-soft);padding-top:12px;margin-top:6px}
+.hrow .av{width:40px;height:40px;font-size:14px}
+.hprof{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font-size:14.5px}
+.home h4{margin:22px 0 8px}
 </style>
 </head>
 <body>
@@ -706,23 +715,34 @@ function renderMsgs(c){
 }
 function renderHome(){
   const pr=S.profile;
-  if(!pr) return `<div class="home"><h2>MagicMatch ✨</h2><p class="lead">Meet one new person in the Design Lab every 2 weeks, with a reason to talk.</p><button class="btn primary" data-plain="onboard">Get started</button></div>`;
-  const conns = S.connections.slice().reverse();
-  const nodes = conns.map((c,i)=>{ const p=person(c.pid); return `<div class="edge"><span>${esc(c.date)}</span></div><div class="node">${avatar(p)}<div class="nm">${esc(p.short)}</div><div class="rl">${esc(p.type.replace(' / involved in the lab',''))}</div></div>`; }).join('');
+  if(!pr) return `<div class="home"><h2>MagicMatch</h2><p class="lead">Meet one new person in the Design Lab every 2 weeks.</p><button class="btn primary" data-plain="onboard">Get started</button></div>`;
+  const cur = S.connections[0], past = S.connections.slice(1);
+  const meetLine = c => c.slot ? `📅 Meeting ${esc(c.slot.replace(' · ',' at '))}${c.place?' · '+esc(c.place):''}` : 'Not scheduled yet';
+  const personRow = (c, btn) => { const p=person(c.pid); return `<div class="hrow">${avatar(p)}<div style="flex:1;min-width:0"><b>${esc(p.name)}</b><div class="sub">${esc(p.type)} · ${esc(p.lab)}</div>${btn?`<div class="sub" style="margin-top:2px">${meetLine(c)}</div>`:''}</div><button class="btn" data-go="m_${p.id}">Message</button></div>`; };
+  const wants = pr.meet.includes('anyone') ? 'Anyone in the lab' : pr.meet.map(m=>TYPE_SHORT[m]).join(', ');
   return `<div class="home">
-    <h2>Hi Masha ✨</h2><p class="lead">${esc(pr.type)} · ${esc(pr.lab)} · Looking for ${esc(PATHS[pr.path].toLowerCase())}</p>
-    <h4 style="margin-top:0">Your MagicMatch circle</h4>
-    <div class="circle"><div class="node"><div class="av" style="background:${ME.color}">${ME.init}</div><div class="nm">You</div><div class="rl">Masha</div></div>${nodes}<div class="edge"><span>${esc(nextDate())}</span></div><div class="node ghost"><div class="av">?</div><div class="nm">Next match</div><div class="rl">in 2 weeks</div></div></div>
-    <p class="sub" style="color:#616061;font-size:13px;margin:8px 0 18px">A new person every 2 weeks adds up: that's about 10 new people in the lab by the end of the year.</p>
-    <div class="stats">
-      <div class="stat"><div class="l">People met</div><div class="n">${S.connections.length}</div></div>
-      <div class="stat"><div class="l">Labs reached</div><div class="n">${new Set(S.connections.map(c=>person(c.pid).lab)).size}</div></div>
-      <div class="stat"><div class="l">Next match</div><div class="n" style="font-size:18px;padding-top:6px">${S.paused?'Paused':esc(nextDate())}</div></div>
+    <h2>Hi Masha</h2>
+    <p class="lead">Here’s your MagicMatch at a glance.</p>
+
+    <h4>📬 Next match</h4>
+    <div class="hcard hnext">
+      <div style="flex:1"><div class="big">${S.paused?'Paused':esc(nextDate())}</div><div class="sub">${S.paused?'Turn matching back on to get new intros.':'You’ll get a new person every 2 weeks.'}</div></div>
+      <div class="htoggle"><span class="sub">${S.paused?'Paused':'On'}</span><button class="toggle ${S.paused?'':'on'}" data-toggle="pause" aria-label="Turn matching on or off"></button></div>
     </div>
-    <div class="row" style="border:0"><div style="flex:1"><b>Matching is ${S.paused?'paused':'on'}</b><div class="sub">${S.paused?'You won\'t get new intros.':(pr.freq==='2w'?'1-on-1 every 2 weeks':'1-on-1 every month')+' · Calendar: '+esc(CALS[pr.calendar])}</div></div><button class="toggle ${S.paused?'':'on'}" data-toggle="pause" aria-label="Toggle matching"></button></div>
-    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn primary" data-plain="match">Find me a match</button><button class="btn" data-plain="settings">Edit profile</button></div>
-    <h4>People you've met</h4>
-    ${S.connections.length?S.connections.map(c=>{const p=person(c.pid);return `<div class="row">${avatar(p)}<div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.type)} · ${esc(p.lab)}${c.slot?' · met '+esc(c.slot.split(' · ')[0]):''}${c.rating?' · '+esc(c.rating):''}${c.followup?' · 🔁 reminder set':''}</div></div><button class="btn" data-go="m_${p.id}">Message</button></div>`}).join(''):'<p class="sub" style="color:#616061">No one yet. Your first match will show up here.</p>'}
+
+    <h4>✨ Current match</h4>
+    <div class="hcard">${cur?personRow(cur,true):'<p class="sub" style="margin:0">No match yet. Your first one will show up here.</p>'}</div>
+
+    ${past.length?`<h4>👥 People you’ve met</h4><div class="hcard">${past.map(c=>personRow(c,false)).join('')}</div>`:''}
+
+    <h4>👤 Your profile</h4>
+    <div class="hcard hprof">
+      <div><span class="mk">Role</span>${esc(pr.type)}</div>
+      <div><span class="mk">Lab</span>${esc(pr.lab)}</div>
+      <div><span class="mk">Looking for</span>${esc(PATHS[pr.path])}</div>
+      <div><span class="mk">Wants to meet</span>${esc(wants)}</div>
+      <div style="grid-column:1/-1"><button class="btn" data-plain="settings">Edit profile</button></div>
+    </div>
   </div>`;
 }
 function renderTyping(){ const t=$('#typing'); if(!t) return; t.textContent = typingFor && typingFor.conv===S.active ? `${typingFor.from==='bot'?BOT:sender(typingFor.from).name} is typing…` : ''; }
