@@ -308,7 +308,7 @@ const PROMPTS = {
   friend:['What\'s your favorite spot to work on campus?','What got you into the Design Lab in the first place?','What\'s something fun you\'ve done here outside of research?']
 };
 const SLOTS = ['Wed, Dec 3 · 2:00 PM','Thu, Dec 4 · 11:00 AM','Fri, Dec 5 · 10:30 AM'];
-const PLACES = ['Coffee in the Design Lab kitchen','Walk around campus','Zoom'];
+const PLACES = ['In person','Zoom'];
 const CALS = {google:'Google Calendar', outlook:'Outlook', none:'No calendar'};
 const DATES = ['Mon, Nov 24','Mon, Dec 8','Mon, Dec 22','Mon, Jan 5','Mon, Jan 19','Mon, Feb 2','Mon, Feb 16','Mon, Mar 2'];
 
@@ -604,7 +604,7 @@ function openSchedule(pid, msgId){
   openModal({title:`Find a time with ${p.short}`, submit:'Send invite', body:`
     ${connected?`<div class="tip">📅 These are times you and ${p.short} are both free, from your ${CALS[cal]}.</div>`:`<div class="tip">📅 Connect your calendar and I'll only show times you're both free. <button type="button" class="link-btn" data-connectcal="${pid}" data-msg2="${msgId||''}">Connect Google Calendar</button></div>`}
     <div class="field"><label class="lbl">Pick a time</label><div class="opts">${SLOTS.map((s,i)=>`<label><input type="radio" name="slot" value="${esc(s)}" ${i===0?'checked':''}>${esc(s)}</label>`).join('')}</div></div>
-    <div class="field"><label class="lbl" for="place">Where</label>${sel('place',PLACES.map(x=>[x,x]),PLACES[0])}</div>
+    <div class="field"><label class="lbl">How do you want to meet?</label><div class="pill-opts">${PLACES.map((x,i)=>`<label><input type="radio" name="place" value="${esc(x)}" ${i===0?'checked':''}>${esc(x)}</label>`).join('')}</div><p class="help" style="margin-top:8px">If you meet in person, you can pick a spot together in the chat.</p></div>
     <div class="field"><div class="opts"><label><input type="checkbox" name="addcal" ${connected?'checked':''}> Add it to my calendar</label></div></div>
     <div class="field"><label class="lbl" for="note">Add a note <span style="font-weight:400;color:#616061">(optional)</span></label><input type="text" id="note" name="note" placeholder="e.g. I'd love to hear about your research!"></div>`,
     onSubmit(fd){
