@@ -748,19 +748,20 @@ function renderTyping(){ const t=$('#typing'); if(!t) return; t.textContent = ty
 
 function render(){
   markN=0;
+  if(S.tab==='about') S.tab='messages';
   renderSide();
   const c=S.convs[S.active];
   if(c.type==='group' && !S.convs[S.active].introduced && !c.msgs.length){}
   let title, right='', tabs='';
   if(c.type==='channel'){ title=`${c.private?'🔒':'#'} ${esc(c.name)}`; right=`<span class="members">👥 ${c.members}</span>`; }
   else if(c.type==='app'){ title=`${botAvatar(26)} MagicMatch`;
-    tabs=`<div class="tabs">${['messages','home','about'].map(t=>`<button class="tab ${S.tab===t?'on':''}" data-tab="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`; }
+    tabs=`<div class="tabs">${['messages','home'].map(t=>`<button class="tab ${S.tab===t?'on':''}" data-tab="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`; }
   else if(c.type==='group'){ const p=person(c.pid); title=`${esc(p.name)} <span style="font-weight:400;color:#616061;font-size:14px">+ MagicMatch</span>`; }
   else { title=esc(c.name); }
   const ph = c.type==='channel' ? `Message #${c.name}` : c.type==='app' ? 'Message MagicMatch, or type / for commands' : `Message ${c.type==='group'?person(c.pid).short:c.person.short}`;
   let content;
   if(c.type==='app' && S.tab==='home') content = renderHome();
-  else if(c.type==='app' && S.tab==='about') content = `<div class="home"><h2>About MagicMatch</h2><p class="lead">One new person in the Design Lab every 2 weeks.</p><p>Built by <b>Team MEEP</b> for the Design Lab AIP mini-sprint.</p><p><b>Why:</b> the Design Lab's mission depends on people from different fields working together, but most members stay inside their own labs. People told us it's uncomfortable to reach out to researchers they don't know, first conversations feel awkward, they aren't sure whether Slack or email is appropriate, and they don't know what most people in the lab research.</p><p><b>So every match includes:</b> what the person researches in their own words, why you matched, prompts on mentorship and research, a clear “just use Slack,” and times you're both free on your calendars.</p></div>`;
+  else if(false) content = `<div class="home"><h2>About MagicMatch</h2><p class="lead">One new person in the Design Lab every 2 weeks.</p><p>Built by <b>Team MEEP</b> for the Design Lab AIP mini-sprint.</p><p><b>Why:</b> the Design Lab's mission depends on people from different fields working together, but most members stay inside their own labs. People told us it's uncomfortable to reach out to researchers they don't know, first conversations feel awkward, they aren't sure whether Slack or email is appropriate, and they don't know what most people in the lab research.</p><p><b>So every match includes:</b> what the person researches in their own words, why you matched, prompts on mentorship and research, a clear “just use Slack,” and times you're both free on your calendars.</p></div>`;
   else content = `<div class="feed" id="feed">${renderMsgs(c)}</div><div class="typing" id="typing"></div>
     <div class="composer"><div class="slash" id="slash"></div>
       <div class="fmt"><span>B</span><span><i>I</i></span><span><s>S</s></span><span>🔗</span><span>≡</span><span>&lt;/&gt;</span></div>
