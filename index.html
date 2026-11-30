@@ -665,7 +665,7 @@ function talkList(p, shuffle){
 function profileCard(p){
   return `<div class="mcard">
     <div class="mhead">${avatar(p)}<div><div class="mname">${esc(p.name)}</div><div class="msub">${esc(p.type)} · ${esc(p.lab)}</div></div></div>
-    <div class="mrow"><span class="mk">🔬 Researches</span>${esc(p.research)}</div>
+    <div class="mrow"><span class="mk">🔬 Background</span>${esc(p.research)}</div>
     <div class="mrow"><span class="mk">👤 About</span>${esc(p.about)}</div>
     ${p.links.length?`<div class="mrow"><span class="mk">🔗 Links</span>${p.links.map(l=>`<button class="link-btn mlink" data-link="${esc(l.t)}">${esc(l.t.replace(/^\S+\s/,''))}</button>`).join(' · ')}</div>`:''}
     ${talkList(p,true)}
