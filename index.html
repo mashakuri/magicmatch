@@ -322,7 +322,7 @@ const CALS = {google:'Google Calendar', outlook:'Outlook', none:'No calendar'};
 const DATES = ['Mon, Nov 24','Mon, Dec 8','Mon, Dec 22','Mon, Jan 5','Mon, Jan 19','Mon, Feb 2','Mon, Feb 16','Mon, Mar 2'];
 
 /* ---------------- state ---------------- */
-const KEY = 'magicmatch-proto-v6';
+const KEY = 'magicmatch-proto-v7';
 let S, timers = [];
 function fresh(){
   return {
@@ -399,12 +399,10 @@ function seed(){
   post('general',{from:'dev',text:'📣 *Design Lab Talk this Thursday, 4:00 PM*: "Designing with, not for: community co-design in practice." Snacks in the kitchen at 3:45!',reacts:{'🍪':{n:14},'👀':{n:7}}});
   post('aip',{from:'evan',text:'pitch run-through tomorrow before session?'});
   post('aip',{from:'phoebe',text:'yes!! I\'ll bring the updated storyboard'});
-  post('evan',{from:'evan',text:'did you see magicmatch is live in #general?? 👀'});
-  post('phoebe',{from:'phoebe',text:'can you send me the figma link when you get a sec'});
   S.clock = 9*60;
   post('bot',{from:'bot',text:'Hi @Masha, I\'m *MagicMatch*.\nEvery 2 weeks, I\'ll introduce you to one person in the Design Lab you haven\'t met yet, based on your interests. Each intro includes what they research and a few things you could talk about!\nSet up your profile to get started.',
     blocks:[{type:'actions',items:[{label:'Get started',style:'primary',act:'onboard'},{label:'How it works',act:'how'}]}]});
-  S.unread = {bot:1, evan:1, phoebe:1};
+  S.unread = {bot:1};
   save();
 }
 
@@ -817,8 +815,6 @@ function send(){
   const c=S.convs[conv];
   if(conv==='bot') later(()=>botReply(v),300);
   else if(c.type==='group') simReply(conv);
-  else if(conv==='evan') { if(!c.r){c.r=1; say('evan','evan',{text:'lol nice. who did it match you with?'},1800);} }
-  else if(conv==='phoebe') { if(!c.r){c.r=1; say('phoebe','phoebe',{text:'tysm!! 🙏'},1500);} }
 }
 
 /* ---------------- events ---------------- */
