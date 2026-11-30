@@ -377,7 +377,7 @@ function seed(){
   post('evan',{from:'evan',text:'did you see magicmatch is live in #general?? 👀'});
   post('phoebe',{from:'phoebe',text:'can you send me the figma link when you get a sec'});
   S.clock = 9*60;
-  post('bot',{from:'bot',text:'Hi @Masha, I\'m *MagicMatch*.\n\nEvery 2 weeks, I\'ll introduce you to one person in the Design Lab you haven\'t met yet, based on your interests. Each intro includes what they research and a few things you could talk about.\n\nSet up your profile to get started.',
+  post('bot',{from:'bot',text:'Hi @Masha, I\'m *MagicMatch*.\n\nEvery 2 weeks, I\'ll introduce you to one person in the Design Lab you haven\'t met yet, based on your interests. Each intro includes what they research and a few things you could talk about!\nSet up your profile to get started.',
     blocks:[{type:'actions',items:[{label:'Get started',style:'primary',act:'onboard'},{label:'How it works',act:'how'}]},{type:'ctx',text:'Takes about 2 minutes. You can pause or leave anytime.'}]});
   S.unread = {bot:1, evan:1, phoebe:1};
   save();
