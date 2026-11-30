@@ -252,37 +252,37 @@ textarea{width:100%;border:0;resize:none;font:inherit;padding:10px 12px;outline:
 /* ---------------- data ---------------- */
 const BOT = 'MagicMatch';
 const ME = {id:'me', name:'Masha Kuritsyn', short:'Masha', color:'#e8912d', init:'MK'};
-const LABS = ['Undergrad Design Programs','Health & Wellbeing','AI & Automation','Civic & Community Design','Learning & Education','Accessibility & Aging','Healthcare Design'];
+const LABS = ['Center for Health Design','Center for Housing Policy and Design','Center for Wireless & Population Health Systems','CSEducation','Digital Health Technologies Lab','EdLab','Foundation Interface Lab','Healthcare Robotics Lab','Human-centered eXtended Intelligence Research Lab','Interactive Cognition Lab','Just Transitions Initiative','Mental Health in Design Lab','Protolab','ReCODE Health','UC San Diego Labor Center','InnerLab','Junior Designers','Not in a lab yet'];
 const TYPES = ['Undergraduate researcher','Master\'s student','PhD student','Faculty or staff researcher','Interested in research / involved in the lab'];
 const TYPE_SHORT = {'Undergraduate researcher':'undergrad researchers','Master\'s student':'master\'s students','PhD student':'PhD students','Faculty or staff researcher':'faculty and staff researchers','Interested in research / involved in the lab':'people involved in the lab'};
 const PATHS = {research:'Research', mentorship:'Mentorship', friend:'Make a friend in the lab'};
 const PATH_VERB = {research:'talk research', mentorship:'find mentorship', friend:'make a friend in the lab'};
 const PEOPLE = [
-  {id:'jd',name:'JD',short:'JD',init:'JD',color:'#1264a3',type:'Faculty or staff researcher',lab:'Civic & Community Design',offers:['mentorship','research'],
+  {id:'jd',name:'JD',short:'JD',init:'JD',color:'#1264a3',type:'Faculty or staff researcher',lab:'Protolab',offers:['mentorship','research'],
    research:'Community-based design research with San Diego partners',
    about:'Happy to help students figure out how to get into research and which labs fit them.',
    links:[{t:'📄 Lab project page'},{t:'📄 Recent paper (2025)'}],
    replies:['Hi Masha! Thanks for saying hi. Honestly, I found my first research project by asking a lot of people exactly this kind of question 🙂','What kind of research are you curious about? Happy to point you to a few people and labs.','Sounds good, see you then!']},
-  {id:'priya',name:'Priya Natarajan',short:'Priya',init:'PN',color:'#2eb67d',type:'PhD student',lab:'Health & Wellbeing',offers:['research','mentorship','friend'],
+  {id:'priya',name:'Priya Natarajan',short:'Priya',init:'PN',color:'#2eb67d',type:'PhD student',lab:'Digital Health Technologies Lab',offers:['research','mentorship','friend'],
    research:'How wearables nudge better sleep habits',
    about:'Forming my PhD committee this year. Love talking interview methods with anyone.',
    links:[{t:'📄 Draft paper: nudging sleep with wearables'},{t:'🔗 Personal site'}],
    replies:['Hi Masha!! So nice to meet you 😊 I\'d love to hear what got you into the Design Lab.','For mentorship stuff, I wish someone had told me early that it\'s okay to cold-message people here. Everyone is nicer than you think. Want to grab coffee this week?','Sounds great, looking forward to it!']},
-  {id:'joyce',name:'Joyce',short:'Joyce',init:'J',color:'#e01e5a',type:'Undergraduate researcher',lab:'Learning & Education',offers:['friend','research'],
+  {id:'joyce',name:'Joyce',short:'Joyce',init:'J',color:'#e01e5a',type:'Undergraduate researcher',lab:'EdLab',offers:['friend','research'],
    research:'Undergrad RA on a classroom technology study',
    about:'Looking for other undergrads in the lab to study with and share research tips.',
    links:[{t:'🔗 Portfolio'}],
    replies:['omg hi!! I was hoping I\'d get matched with another undergrad 😭','How did you end up in your lab? I literally just emailed a grad student and hoped for the best lol','yay ok let\'s do it!!']},
-  {id:'alan',name:'Dr. Alan Okafor',short:'Alan',init:'AO',color:'#4a154b',type:'Faculty or staff researcher',lab:'AI & Automation',offers:['mentorship','research'],
+  {id:'alan',name:'Dr. Alan Okafor',short:'Alan',init:'AO',color:'#4a154b',type:'Faculty or staff researcher',lab:'Human-centered eXtended Intelligence Research Lab',offers:['mentorship','research'],
    research:'Human–AI teaming in clinical settings',about:'Open to meeting students shaping a research direction or committee.',links:[{t:'📄 Lab publications'}],
    replies:['Hi Masha, happy to connect.','What are you hoping to get out of a chat: something specific, or a general direction conversation? Either is fine.','Great, see you then.']},
-  {id:'lena',name:'Lena Park',short:'Lena',init:'LP',color:'#7c3085',type:'PhD student',lab:'Civic & Community Design',offers:['research','friend'],
+  {id:'lena',name:'Lena Park',short:'Lena',init:'LP',color:'#7c3085',type:'PhD student',lab:'Just Transitions Initiative',offers:['research','friend'],
    research:'Turning climate datasets into physical sculptures',about:'Always up for swapping work and giving feedback.',links:[{t:'🔗 Exhibit page'}],
    replies:['Hi Masha! Lovely to meet you.','Would you want to swap work sometime? I\'d love a UX perspective on an exhibit I\'m planning.','Lovely, talk soon!']},
-  {id:'marcus',name:'Marcus Chen',short:'Marcus',init:'MC',color:'#36c5f0',type:'Master\'s student',lab:'AI & Automation',offers:['research','friend'],
+  {id:'marcus',name:'Marcus Chen',short:'Marcus',init:'MC',color:'#36c5f0',type:'Master\'s student',lab:'Foundation Interface Lab',offers:['research','friend'],
    research:'Data dashboards for community groups',about:'Always looking for a designer\'s eye on my prototypes.',links:[{t:'🔗 GitHub'}],
    replies:['Hey Masha!','I could really use design feedback on a prototype I\'m showing next week, if you\'d be up for a swap?','Perfect, thanks!']},
-  {id:'sofia',name:'Sofia Reyes',short:'Sofia',init:'SR',color:'#ecb22e',type:'Interested in research / involved in the lab',lab:'Accessibility & Aging',offers:['friend'],
+  {id:'sofia',name:'Sofia Reyes',short:'Sofia',init:'SR',color:'#ecb22e',type:'Interested in research / involved in the lab',lab:'Mental Health in Design Lab',offers:['friend'],
    research:'Starting an accessibility audit club',about:'Not on a research team yet, but want to meet people who are.',links:[],
    replies:['hi!! so glad this bot exists','would you want to come to a design lab event together sometime?','yay!!']}
 ];
@@ -297,7 +297,7 @@ const CALS = {google:'Google Calendar', outlook:'Outlook', none:'No calendar'};
 const DATES = ['Mon, Nov 24','Mon, Dec 8','Mon, Dec 22','Mon, Jan 5','Mon, Jan 19','Mon, Feb 2','Mon, Feb 16','Mon, Mar 2'];
 
 /* ---------------- state ---------------- */
-const KEY = 'magicmatch-proto-v2';
+const KEY = 'magicmatch-proto-v3';
 let S, timers = [];
 function fresh(){
   return {
@@ -378,7 +378,7 @@ function seed(){
   post('phoebe',{from:'phoebe',text:'can you send me the figma link when you get a sec'});
   S.clock = 9*60;
   post('bot',{from:'bot',text:'Hi @Masha, I\'m *MagicMatch*.\n\nEvery 2 weeks, I\'ll introduce you to one person in the Design Lab you haven\'t met yet, based on your interests. Each intro includes what they research and a few things you could talk about!\nSet up your profile to get started.',
-    blocks:[{type:'actions',items:[{label:'Get started',style:'primary',act:'onboard'},{label:'How it works',act:'how'}]},{type:'ctx',text:'Takes about 2 minutes. You can pause or leave anytime.'}]});
+    blocks:[{type:'actions',items:[{label:'Get started',style:'primary',act:'onboard'},{label:'How it works',act:'how'}]}]});
   S.unread = {bot:1, evan:1, phoebe:1};
   save();
 }
@@ -387,7 +387,7 @@ function seed(){
 function pickMatch(){
   const pr=S.profile;
   let pool = PEOPLE.filter(p=>!S.seen.includes(p.id) && p.lab!==pr.lab);
-  if(pr.meet!=='anyone') { const f = pool.filter(p=>p.type===pr.meet); if(f.length) pool=f; }
+  const want=(pr.meet||[]).filter(m=>m!=='anyone'); if(want.length) { const f = pool.filter(p=>want.includes(p.type)); if(f.length) pool=f; }
   const story = pool.filter(p=>['jd','priya','joyce'].includes(p.id));
   if(story.length) return story[0];
   const fit = pool.filter(p=>p.offers.includes(pr.path));
@@ -398,7 +398,7 @@ function whyList(p){
   if(p.offers.includes(pr.path)) out.push(`You want to *${PATH_VERB[pr.path]}*, and ${p.short} said they're open to it`);
   out.push(`You're in different labs: *${pr.lab}* and *${p.lab}*`);
   if(p.type===pr.type) out.push(`You're both ${TYPE_SHORT[p.type]}, so you're in a similar spot`);
-  else if(pr.meet===p.type) out.push(`You asked to meet ${TYPE_SHORT[p.type]}`);
+  else if((pr.meet||[]).includes(p.type)) out.push(`You asked to meet ${TYPE_SHORT[p.type]}`);
   else out.push(`${p.short} is a ${p.type.toLowerCase()}: a view you don't usually get`);
   return out;
 }
@@ -552,25 +552,25 @@ function err(name, show){ const e=document.querySelector(`[data-err="${name}"]`)
 const sel = (name, opts, cur, id) => `<select id="${id||name}" name="${name}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
 
 function openPrefs(first){
-  const p = S.profile || {type:'Undergraduate researcher', meet:'anyone', lab:LABS[0], path:'', detail:'', about:'', links:'', freq:'2w', calendar:'google'};
+  const p = S.profile || {type:'Undergraduate researcher', meet:['anyone'], lab:'', path:'', detail:'', about:'', links:'', freq:'2w', calendar:'google'};
   const body = `
-   ${first?'<p style="margin:0;color:#616061;font-size:14px">Your match sees your type, lab, what you\'re looking for, and the “about you” section. Nothing else.</p>':''}
    <div class="field"><label class="lbl" for="type">What type of researcher are you?</label>${sel('type',TYPES.map(t=>[t,t]),p.type)}</div>
-   <div class="field"><label class="lbl" for="lab">Your lab or area</label>${sel('lab',LABS.map(l=>[l,l]),p.lab)}</div>
-   <div class="field"><label class="lbl" for="meet">Who do you want to meet?</label>${sel('meet',[['anyone','Anyone in the lab'],...TYPES.map(t=>[t,TYPE_SHORT[t][0].toUpperCase()+TYPE_SHORT[t].slice(1)])],p.meet)}</div>
+   <div class="field"><label class="lbl" for="lab">Your lab or area</label><input type="text" id="lab" name="lab" list="labs" value="${esc(p.lab)}" placeholder="Start typing, e.g. Protolab" autocomplete="off"><datalist id="labs">${LABS.map(l=>`<option value="${esc(l)}"></option>`).join('')}</datalist><div class="err" data-err="lab">Add your lab or area.</div></div>
+   <div class="field"><label class="lbl">Who do you want to meet?</label><p class="help">Pick as many as you like.</p><div class="pill-opts">${[['anyone','Anyone in the lab'],...TYPES.map(t=>[t,TYPE_SHORT[t][0].toUpperCase()+TYPE_SHORT[t].slice(1)])].map(([v,l])=>`<label><input type="checkbox" name="meet" value="${esc(v)}" ${(p.meet||[]).includes(v)?'checked':''}>${esc(l)}</label>`).join('')}</div></div>
    <div class="field"><label class="lbl" for="path">What are you interested in?</label>${sel('path',[['','Choose one…'],...Object.entries(PATHS)],p.path)}<div class="err" data-err="path">Pick what you're looking for.</div></div>
-   <div class="field"><label class="lbl" for="detail">Tell us more about what you're interested in</label><p class="help">Topics, methods, questions. This helps me find someone good.</p><textarea id="detail" name="detail" placeholder="e.g. Health tech, interview methods, how to get into a research lab as an undergrad">${esc(p.detail)}</textarea><div class="err" data-err="detail">Add a few words so I can match you well.</div></div>
-   <div class="field"><label class="lbl" for="about">About you <span style="font-weight:400;color:#616061">(shown to your match)</span></label><p class="help">What are you working on? What do you want to meet people for?</p><textarea id="about" name="about" placeholder="e.g. I'm an undergrad on Team MEEP designing a Slack bot. I'd love to learn how people found their research.">${esc(p.about)}</textarea></div>
+   <div class="field"><label class="lbl" for="detail">Tell us more about what you're interested in</label><textarea id="detail" name="detail" placeholder="e.g. Health tech, interview methods, accessibility">${esc(p.detail)}</textarea><div class="err" data-err="detail">Add a few words so I can match you well.</div></div>
+   <div class="field"><label class="lbl" for="about">About you <span style="font-weight:400;color:#616061">(shown to your match)</span></label><p class="help">What are you working on? What do you want to meet people for?</p><textarea id="about" name="about" placeholder="e.g. I study how wearables can nudge better sleep, and I'd love feedback from someone who runs interviews.">${esc(p.about)}</textarea></div>
    <div class="field"><label class="lbl" for="links">Links to check out <span style="font-weight:400;color:#616061">(optional)</span></label><input type="text" id="links" name="links" value="${esc(p.links)}" placeholder="Research papers, portfolio, lab page"></div>
    <div class="field"><label class="lbl" for="freq">How often?</label>${sel('freq',[['2w','1-on-1 every 2 weeks'],['4w','1-on-1 every month']],p.freq)}</div>
    <div class="field"><label class="lbl" for="calendar">Connect your calendar</label><p class="help">I'll only check when you're free, so I can suggest times that work for you both.</p>${sel('calendar',Object.entries(CALS),p.calendar)}</div>
    ${first?'':`<div class="field"><div class="opts"><label><input type="checkbox" name="paused" ${S.paused?'checked':''}> Pause matching for now</label></div></div>`}`;
   openModal({title: first?'Set up MagicMatch':'Your MagicMatch profile', body, submit: first?'Start matching':'Save', onSubmit(fd){
     const path=fd.get('path'), detail=(fd.get('detail')||'').trim();
-    let bad = err('path', !path); bad = err('detail', !detail) || bad;
+    const lab=(fd.get('lab')||'').trim(); let bad = err('lab', !lab); bad = err('path', !path) || bad; bad = err('detail', !detail) || bad;
     if(bad) return false;
     const wasNew = !S.profile;
-    S.profile = {type:fd.get('type'), lab:fd.get('lab'), meet:fd.get('meet'), path, detail, about:(fd.get('about')||'').trim(), links:(fd.get('links')||'').trim(), freq:fd.get('freq'), calendar:fd.get('calendar')};
+    let meet=fd.getAll('meet'); if(!meet.length||meet.includes('anyone')) meet=['anyone'];
+    S.profile = {type:fd.get('type'), lab, meet, path, detail, about:(fd.get('about')||'').trim(), links:(fd.get('links')||'').trim(), freq:fd.get('freq'), calendar:fd.get('calendar')};
     if(!wasNew) S.paused = fd.get('paused')==='on';
     const firstMsg = S.convs.bot.msgs.find(m=>m.blocks&&m.blocks.some(b=>b.type==='actions'&&b.items.some(i=>i.act==='onboard')));
     if(firstMsg) closeBlocks(firstMsg.id,'✅ Profile set up');
@@ -578,7 +578,7 @@ function openPrefs(first){
     if(wasNew){
       const pr=S.profile;
       go('bot');
-      say('bot','bot',{text:`You're all set, Masha! ✨\n\n*${pr.type}* · ${pr.lab}\nWants to meet: ${pr.meet==='anyone'?'anyone in the lab':TYPE_SHORT[pr.meet]}\nLooking for: *${PATHS[pr.path]}*\nHow often: ${pr.freq==='2w'?'a new 1-on-1 every 2 weeks':'a new 1-on-1 every month'}\nCalendar: ${CALS[pr.calendar]}\n\nWant your first match now?`,
+      say('bot','bot',{text:`You're all set, Masha! ✨\n\n*${pr.type}* · ${pr.lab}\nWants to meet: ${pr.meet.includes('anyone')?'anyone in the lab':pr.meet.map(m=>TYPE_SHORT[m]).join(', ')}\nLooking for: *${PATHS[pr.path]}*\nHow often: ${pr.freq==='2w'?'a new 1-on-1 every 2 weeks':'a new 1-on-1 every month'}\nCalendar: ${CALS[pr.calendar]}\n\nWant your first match now?`,
         blocks:[{type:'actions',items:[{label:'✨ Find my first match',style:'primary',act:'match'},{label:'I\'ll wait',act:'moveon'}]}]});
     } else { toast('Profile saved'); render(); }
   }});
@@ -825,7 +825,8 @@ document.addEventListener('submit',e=>{
 });
 $('#scrim').addEventListener('mousedown',e=>{ if(e.target.id==='scrim') closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#scrim').classList.contains('show')) closeModal(); });
-document.addEventListener('input',e=>{ const n=e.target.name; if(n==='path'||n==='detail') err(n,false); });
+document.addEventListener('input',e=>{ const n=e.target.name; if(n==='path'||n==='detail'||n==='lab') err(n,false); });
+document.addEventListener('change',e=>{ const t=e.target; if(t.name!=='meet'||!t.checked) return; const all=[...document.querySelectorAll('input[name=meet]')]; if(t.value==='anyone') all.forEach(x=>{ if(x!==t) x.checked=false; }); else all.forEach(x=>{ if(x.value==='anyone') x.checked=false; }); });
 document.addEventListener('change',e=>{ const n=e.target.name; if(n==='path') err(n,false); });
 $('#demoBtn').onclick=()=>$('#demo').classList.toggle('show');
 $('#search').addEventListener('keydown',e=>{
